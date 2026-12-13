@@ -135,7 +135,7 @@ export async function exportBackup(
 export async function importBackup(
   pass: string,
   file: string
-): Promise<unknown> {
+): Promise<any> {
   const record = JSON.parse(file);
 
   if (record.format !== 'NSN-FARMS-ENCRYPTED') {
