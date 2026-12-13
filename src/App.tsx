@@ -13,7 +13,7 @@ function Field({label,children}:{label:string;children:any}){return <label class
 function App(){
  const [ready,setReady]=useState(false),[locked,setLocked]=useState(true),[first,setFirst]=useState(false),[pass,setPass]=useState(''),[error,setError]=useState(''),[tab,setTab]=useState<Tab>('Dashboard'),[mobileMenu,setMobileMenu]=useState(false)
  const [data,setData]=useState<State>(emptyState),[search,setSearch]=useState(''),[showForm,setShowForm]=useState(false),[form,setForm]=useState<any>({})
- useEffect(()=>{hasVault().then(v=>{setFirst(!v);setReady(true)}).catch(()=>{setFirst(true);setReady(true)})},[])
+ useEffect(()=>{hasVault().then((v: boolean)=>{ {setFirst(!v);setReady(true)}).catch(()=>{setFirst(true);setReady(true)})},[])
  useEffect(()=>{if(!locked&&ready){const t=window.setTimeout(()=>setLocked(true),120000);return()=>clearTimeout(t)}},[locked,ready,data])
  const persist=async(next:State)=>{setData(next);await saveVault(pass,next)}
  const unlock=async()=>{try{const d=first?emptyState:await loadVault(pass);await saveVault(pass,d);setData(d);setLocked(false);setError('');setFirst(false)}catch(e:any){setError(e.message||'Unable to unlock')}}
