@@ -78,7 +78,7 @@ export async function saveVault(
   });
 }
 
-export async function loadVault(pass: string): Promise<unknown> {
+export async function loadVault(pass: string): Promise<any> {
   const db = await openDB();
 
   const record: any = await new Promise((resolve, reject) => {
